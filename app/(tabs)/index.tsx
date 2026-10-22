@@ -1,3 +1,4 @@
+//@ts-nocheck
 import { useFonts } from 'expo-font';
 import { MotiText } from 'moti';
 import { Image, StyleSheet, View } from 'react-native';
@@ -5,6 +6,7 @@ import 'react-native-gesture-handler';
 import 'react-native-reanimated';
 
 import LoginOrSignIn from './loginOrSignIn';
+
 
 
 
@@ -23,7 +25,7 @@ export const AnimatedText = ({ text }) => (
         }}
         style={{
           fontSize: 24,
-          lineHeight: 28,
+          lineHeight: 38,
           fontFamily: 'Poppins-Bold',
           color: '#534B5F',
         }}
@@ -64,24 +66,24 @@ export default index;
 
 const styles = StyleSheet.create({
   container: {
-
     backgroundColor: '#E5EFF8',
     flex:1,
-    padding:80,
+    padding:0,
     textAlign: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    alignItems: 'center',
   },
+
 logoName: {
-  alignItems: 'center',
   justifyContent: 'center',
   marginBottom:20,
 
 },
   startPageimage: {
-    marginLeft:30,
     height:200,
     width: 200,
-    marginBottom:40
+    marginBottom:40,
+    marginLeft: 60
   }
 })
 

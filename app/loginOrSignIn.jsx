@@ -2,14 +2,10 @@
 import React from 'react'
 import { View, Text, StyleSheet, Image, Button, Alert, TouchableOpacity } from 'react-native';
 import { router } from 'expo-router';
-import { GoogleSignin } from '@react-native-google-signin/google-signin';
 
-GoogleSignin.configure({
-  webClientId: '938086691893-bfdbnofdc5j1djaumksul4kdel2h7v12.apps.googleusercontent.com',
-});
+
 
 const LoginOrSignIn = () => {
-
 
   return (
 
@@ -25,9 +21,9 @@ const LoginOrSignIn = () => {
           </TouchableOpacity>
 
 
-        <TouchableOpacity style={styles.buttonSignIn} onPress={() => router.push('/SignIn')}>
+        <TouchableOpacity style={styles.buttonSignIn} onPress={() => router.push('./SignIn')}>
           <Text style={styles.buttonTextRight}>
-            Sign In
+            Sign In with google
           </Text>
         </TouchableOpacity>
       </View>

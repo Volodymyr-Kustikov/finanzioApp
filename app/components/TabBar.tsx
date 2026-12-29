@@ -1,15 +1,14 @@
-import { View, Platform, StyleSheet} from 'react-native';
+import { Feather } from '@expo/vector-icons';
+import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
+import { PlatformPressable, Text } from '@react-navigation/elements';
 import { useLinkBuilder, useTheme } from '@react-navigation/native';
-import { Text, PlatformPressable } from '@react-navigation/elements';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import {BottomTabBarProps} from '@react-navigation/bottom-tabs'
-import {Feather} from '@expo/vector-icons'
+import { StyleSheet, View } from 'react-native';
 
 export function MyTabBar({ state, descriptors, navigation } : BottomTabBarProps) {
   const { colors } = useTheme();
   const { buildHref } = useLinkBuilder();
   const icons = {
-    Photofeature: (props: any) => <Feather name='home' color='#222' size={24} {...props}/>,
+    Camera: (props: any) => <Feather name='home' color='#222' size={24} {...props}/>,
     Statistik: (props: any) => <Feather name='info' color='#222' size={24} {...props}/>,
     Subscription: (props: any) => <Feather name='user' color='#222' size={24} {...props}/>,
   }

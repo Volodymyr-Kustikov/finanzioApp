@@ -10,8 +10,6 @@
     "icon": "./assets/images/react-logo.png",
     "scheme": "myapp",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
-
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.volodymyrk.finanzio"
@@ -45,7 +43,10 @@
         {
           "iosUrlScheme": "com.googleusercontent.apps.938086691893-clhpc5if3ic6qsodlps2jvrng178s372"
         }
-      ]
+      ],
+      "expo-image",
+      "expo-status-bar",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true

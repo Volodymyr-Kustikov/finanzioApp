@@ -1,17 +1,19 @@
 import { Feather } from '@expo/vector-icons';
-import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
-import { PlatformPressable, Text } from '@react-navigation/elements';
-import { useLinkBuilder, useTheme } from '@react-navigation/native';
+import { useTheme } from 'expo-router';
+import type { BottomTabBarProps } from 'expo-router/js-tabs';
+import { PlatformPressable, Text, useLinkBuilder } from 'expo-router/react-navigation';
+import { ComponentProps } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-export function MyTabBar({ state, descriptors, navigation } : BottomTabBarProps) {
+const icons: Record<string, ComponentProps<typeof Feather>['name']> = {
+  Camera: 'home',
+  Statistik: 'info',
+  Subscription: 'user',
+};
+
+export function MyTabBar({ state, descriptors, emitter, navigateToTab }: BottomTabBarProps) {
   const { colors } = useTheme();
   const { buildHref } = useLinkBuilder();
-  const icons = {
-    Camera: (props: any) => <Feather name='home' color='#222' size={24} {...props}/>,
-    Statistik: (props: any) => <Feather name='info' color='#222' size={24} {...props}/>,
-    Subscription: (props: any) => <Feather name='user' color='#222' size={24} {...props}/>,
-  }
 
   return (
     <View style={styles.tabBar}>
@@ -25,31 +27,22 @@ export function MyTabBar({ state, descriptors, navigation } : BottomTabBarProps)
               : route.name;
 
         const isFocused = state.index === index;
+        const color = (isFocused ? colors.primary : colors.text) as string;
 
         const onPress = () => {
-          const event = navigation.emit({
+          const event = emitter.emit({
             type: 'tabPress',
             target: route.key,
             canPreventDefault: true,
-            data: {
-              behavior: {
-                scrollToTop:
-                  isFocused &&
-                  options.tabBarRepeatedPressBehavior?.scrollToTop !== false,
-                popToTop:
-                  isFocused &&
-                  options.tabBarRepeatedPressBehavior?.popToTop !== false,
-              },
-            },
           });
 
           if (!isFocused && !event.defaultPrevented) {
-            navigation.navigate(route.name, route.params);
+            navigateToTab(route.key);
           }
         };
 
         const onLongPress = () => {
-          navigation.emit({
+          emitter.emit({
             type: 'tabLongPress',
             target: route.key,
           });
@@ -66,11 +59,9 @@ export function MyTabBar({ state, descriptors, navigation } : BottomTabBarProps)
             onLongPress={onLongPress}
             style={styles.tabBarItem}
           >
-            {icons[route.name]({
-              color: isFocused ? colors.primary : colors.text
-            })}
-            <Text style={{ color: isFocused ? colors.primary : colors.text }}>
-              {label}
+            <Feather name={icons[route.name] ?? 'circle'} size={24} color={color} />
+            <Text style={{ color }}>
+              {typeof label === 'string' ? label : route.name}
             </Text>
           </PlatformPressable>
         );
@@ -80,7 +71,7 @@ export function MyTabBar({ state, descriptors, navigation } : BottomTabBarProps)
 }
 
 const styles = StyleSheet.create({
-  tabBar:{
+  tabBar: {
     position: 'absolute',
     bottom: 50,
     flexDirection: 'row',
@@ -88,16 +79,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#fff',
     marginHorizontal: 80,
-    borderRadius:15,
+    borderRadius: 15,
     shadowColor: '#0000FF',
-    shadowOpacity:0.2,
-    shadowRadius:10,
-    shadowOffset: {width:0, height:10},
-    elevation:10
+    shadowOpacity: 0.2,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 10 },
+    elevation: 10,
   },
-  tabBarItem:{
-    flex:1,
+  tabBarItem: {
+    flex: 1,
     justifyContent: 'center',
-    alignItems: 'center'
-  }
-})
+    alignItems: 'center',
+  },
+});

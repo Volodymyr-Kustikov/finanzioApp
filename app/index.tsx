@@ -2,11 +2,13 @@
 import { useFonts } from 'expo-font';
 import { MotiText } from 'moti';
 import { Image, StyleSheet, View, Text} from 'react-native';
+import { Redirect } from 'expo-router';
 
 import LoginOrSignIn from './loginOrSignIn';
 
 
 const index = () => {
+  return <Redirect href="/(tabs)/Camera" />; 
   const [fontsLoaded] = useFonts({
     'Poppins-Regular': require('../assets/fonts/Poppins-Regular.ttf'),
     'Poppins-Bold': require('../assets/fonts/Poppins-Bold.ttf'),

@@ -10,6 +10,8 @@ export default function TabLayout() {
     <Tabs tabBar={props => < MyTabBar {...props} />}>
       <Tabs.Screen name='Camera' options={{title: "Ai photo"}}/>
       <Tabs.Screen name='Statistik' options={{title: "spents"}}/>
+      <Tabs.Screen name='Subscription' options={{title: "profile"}}/>
+
     </Tabs>
   
   )
